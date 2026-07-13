@@ -7,5 +7,8 @@ namespace EmployeeManagement.Api.Interfaces.IRepositories
         Task<IEnumerable<Employee>> GetAllAsync();
         Task<Employee> AddAsync(Employee employee);
         Task<Employee?> GetByIdAsync(int id);
+
+        Task SaveChangesAsync();
+        Task DeleteAsync(Employee employee);
     }
 }

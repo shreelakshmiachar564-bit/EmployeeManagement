@@ -45,4 +45,46 @@ public class EmployeeService : IEmployeeService
 
         return _mapper.Map<EmployeeResponseDto>(employee);
     }
+    public async Task<EmployeeResponseDto?> UpdateAsync(int id, UpdateEmployeeDto dto)
+    {
+        // Step 1: Get the existing employee
+        var employee = await _employeeRepository.GetByIdAsync(id);
+
+        // Step 2: Check if employee exists
+        if (employee == null)
+        {
+            return null;
+        }
+
+        // Step 3: Update only the allowed fields
+        employee.FirstName = dto.FirstName;
+        employee.LastName = dto.LastName;
+        employee.Email = dto.Email;
+        employee.Salary = dto.Salary;
+        employee.DateOfJoining = dto.DateOfJoining;
+        employee.IsActive = dto.IsActive;
+
+        // Step 4: Save changes
+        await _employeeRepository.SaveChangesAsync();
+
+        // Step 5: Return response DTO
+        return _mapper.Map<EmployeeResponseDto>(employee);
+    }
+
+    public async Task<bool> DeleteAsync(int id)
+    {
+        // Step 1: Retrieve employee
+        var employee = await _employeeRepository.GetByIdAsync(id);
+
+        // Step 2: Check if employee exists
+        if (employee == null)
+        {
+            return false;
+        }
+
+        // Step 3: Delete employee
+        await _employeeRepository.DeleteAsync(employee);
+
+        return true;
+    }
 }

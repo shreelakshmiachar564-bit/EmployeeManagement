@@ -39,5 +39,33 @@ namespace EmployeeManagement.Api.Controllers
             var employeeResponse = await _employeeService.AddAsync(dto);
             return CreatedAtAction(nameof(GetById), new { id = employeeResponse.Id }, employeeResponse);
         }
+
+        [HttpPut("{id:int}")]
+        public async Task<IActionResult> Update(int id, UpdateEmployeeDto dto)
+        {
+            var employee = await _employeeService.UpdateAsync(id, dto);
+
+            if (employee == null)
+            {
+                return NotFound();
+            }
+
+            return Ok(employee);
+        }
+
+        [HttpDelete("{id:int}")]
+        public async Task<IActionResult> Delete(int id)
+        {
+            var deleted = await _employeeService.DeleteAsync(id);
+
+            if (!deleted)
+            {
+                return NotFound();
+            }
+
+            return NoContent();
+        }
+
+
     }
 }

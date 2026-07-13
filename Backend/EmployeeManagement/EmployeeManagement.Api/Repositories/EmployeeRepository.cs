@@ -30,5 +30,16 @@ namespace EmployeeManagement.Api.Repositories
         {
             return await _context.Employees.FindAsync(id);
         }
+
+        public async Task SaveChangesAsync()
+        {
+            await _context.SaveChangesAsync();
+        }
+
+        public async Task DeleteAsync(Employee employee)
+        {
+            _context.Employees.Remove(employee);
+            await _context.SaveChangesAsync();
+        }
     }
 }
