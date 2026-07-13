@@ -1,0 +1,43 @@
+﻿using EmployeeManagement.Api.DTOs.Employee;
+using EmployeeManagement.Api.Interfaces.IServices;
+using Microsoft.AspNetCore.Mvc;
+
+namespace EmployeeManagement.Api.Controllers
+{
+    [ApiController]
+    [Route("api/[controller]")]
+    public class EmployeeController : Controller
+    {
+        private readonly IEmployeeService _employeeService;
+
+        public EmployeeController(IEmployeeService employeeService)
+        {
+            _employeeService = employeeService;
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> GetAll()
+        {
+            var employees = await _employeeService.GetAllAsync();
+            return Ok(employees);
+        }
+
+        [HttpGet("{id:int}")]
+        public async Task<IActionResult> GetById(int id)
+        {
+            var employee = await _employeeService.GetByIdAsync(id);
+
+            if (employee == null)
+                return NotFound();
+
+            return Ok(employee);
+        }
+         
+        [HttpPost]
+        public async Task<IActionResult> Add([FromBody] CreateEmployeeDto dto)
+        {
+            var employeeResponse = await _employeeService.AddAsync(dto);
+            return CreatedAtAction(nameof(GetById), new { id = employeeResponse.Id }, employeeResponse);
+        }
+    }
+}
