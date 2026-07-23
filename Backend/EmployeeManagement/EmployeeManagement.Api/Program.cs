@@ -1,10 +1,4 @@
-using EmployeeManagement.Api.Data;
 using EmployeeManagement.Api.Extensions;
-using EmployeeManagement.Api.Interfaces.IRepositories;
-using EmployeeManagement.Api.Interfaces.IServices;
-using EmployeeManagement.Api.Mappings;
-using EmployeeManagement.Api.Repositories;
-using EmployeeManagement.Api.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -26,6 +20,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
+app.UseGlobalExceptionMiddleware();
 app.UseHttpsRedirection();
 
 app.UseAuthorization();
