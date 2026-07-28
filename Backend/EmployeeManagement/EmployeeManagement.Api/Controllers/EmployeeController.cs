@@ -12,6 +12,7 @@ namespace EmployeeManagement.Api.Controllers
 
         public EmployeeController(IEmployeeService employeeService)
         {
+            throw new Exception("Testing Serilog");
             _employeeService = employeeService;
         }
 

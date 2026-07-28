@@ -3,8 +3,10 @@ using EmployeeManagement.Api.Interfaces;
 using EmployeeManagement.Api.Interfaces.IRepositories;
 using EmployeeManagement.Api.Interfaces.IServices;
 using EmployeeManagement.Api.Mappings;
+using EmployeeManagement.Api.Models;
 using EmployeeManagement.Api.Repositories;
 using EmployeeManagement.Api.Services;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -19,13 +21,22 @@ public static class ServiceCollectionExtensions
         services.AddDbContext<ApplicationDbContext>(options =>
             options.UseSqlServer(
                 configuration.GetConnectionString("DefaultConnection")));
-
+        services.AddIdentity<ApplicationUser, IdentityRole>(options =>
+        {
+            options.Password.RequireDigit = true;
+            options.Password.RequireUppercase = true;
+            options.Password.RequireLowercase = true;
+            options.Password.RequireNonAlphanumeric = true;
+            options.Password.RequiredLength = 8;
+        })
+        .AddEntityFrameworkStores<ApplicationDbContext>()
+        .AddDefaultTokenProviders();
         services.AddScoped<IEmployeeRepository, EmployeeRepository>();
 
         services.AddScoped<IEmployeeService, EmployeeService>();
 
         services.AddAutoMapper(typeof(EmployeeProfile));
-
+        services.AddScoped<IAuthService, AuthService>();
         return services;
     }
 }
