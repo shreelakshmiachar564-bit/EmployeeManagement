@@ -1,20 +1,24 @@
-﻿using EmployeeManagement.Api.DTOs.Employee;
+﻿using AutoMapper;
+using EmployeeManagement.Api.DTOs.Employee;
 using EmployeeManagement.Api.Interfaces.IServices;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace EmployeeManagement.Api.Controllers
 {
+    [Authorize]
     [ApiController]
     [Route("api/[controller]")]
-    public class EmployeeController : Controller
+    public class EmployeeController : ControllerBase
     {
-        private readonly IEmployeeService _employeeService;
 
+        private readonly IEmployeeService _employeeService; 
         public EmployeeController(IEmployeeService employeeService)
-        {
-            throw new Exception("Testing Serilog");
-            _employeeService = employeeService;
+        { 
+            _employeeService = employeeService; 
         }
+
+
 
         [HttpGet]
         public async Task<IActionResult> GetAll()
@@ -33,7 +37,7 @@ namespace EmployeeManagement.Api.Controllers
 
             return Ok(employee);
         }
-         
+
         [HttpPost]
         public async Task<IActionResult> Add([FromBody] CreateEmployeeDto dto)
         {

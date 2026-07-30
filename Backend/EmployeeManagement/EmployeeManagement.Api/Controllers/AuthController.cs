@@ -1,6 +1,7 @@
 ﻿using EmployeeManagement.Api.DTOs.Auth;
 using EmployeeManagement.Api.Interfaces;
 using EmployeeManagement.Api.Interfaces.IServices;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace EmployeeManagement.Api.Controllers;
@@ -30,5 +31,21 @@ public class AuthController : ControllerBase
         {
             Message = "User registered successfully."
         });
+    }
+
+    [HttpPost("login")]
+    public async Task<IActionResult> Login(LoginDto dto)
+    {
+        var result = await _authService.LoginAsync(dto);
+
+        if (result == null)
+        {
+            return Unauthorized(new
+            {
+                Message = "Invalid email or password."
+            });
+        }
+
+        return Ok(result);
     }
 }

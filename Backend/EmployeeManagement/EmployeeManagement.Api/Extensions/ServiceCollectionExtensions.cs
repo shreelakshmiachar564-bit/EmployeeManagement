@@ -31,12 +31,16 @@ public static class ServiceCollectionExtensions
         })
         .AddEntityFrameworkStores<ApplicationDbContext>()
         .AddDefaultTokenProviders();
+
+        services.AddJwtAuthentication(configuration);
+
         services.AddScoped<IEmployeeRepository, EmployeeRepository>();
 
         services.AddScoped<IEmployeeService, EmployeeService>();
 
         services.AddAutoMapper(typeof(EmployeeProfile));
         services.AddScoped<IAuthService, AuthService>();
+        services.AddScoped<IJwtTokenService, JwtTokenService>();
         return services;
     }
 }

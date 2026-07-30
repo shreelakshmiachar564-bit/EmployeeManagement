@@ -1,4 +1,5 @@
 ﻿using EmployeeManagement.Api.DTOs.Auth;
+using EmployeeManagement.Api.Interfaces;
 using EmployeeManagement.Api.Interfaces.IServices;
 using EmployeeManagement.Api.Models;
 using Microsoft.AspNetCore.Identity;
@@ -9,10 +10,50 @@ namespace EmployeeManagement.Api.Services
     {
 
         private readonly UserManager<ApplicationUser> _userManager;
+        private readonly IJwtTokenService _jwtTokenService;
+        private readonly IConfiguration _configuration;
 
-        public AuthService(UserManager<ApplicationUser> userManager)
+        public AuthService(
+            UserManager<ApplicationUser> userManager,
+            IJwtTokenService jwtTokenService,
+            IConfiguration configuration)
         {
             _userManager = userManager;
+            _jwtTokenService = jwtTokenService;
+            _configuration = configuration;
+        }
+
+        public async Task<LoginResponseDto?> LoginAsync(LoginDto dto)
+        {
+            // Find user by email
+            var user = await _userManager.FindByEmailAsync(dto.Email);
+
+            if (user == null)
+            {
+                return null;
+            }
+
+            // Verify password
+            var isPasswordValid = await _userManager.CheckPasswordAsync(user, dto.Password);
+
+            if (!isPasswordValid)
+            {
+                return null;
+            }
+
+            // Get user roles
+            var roles = await _userManager.GetRolesAsync(user);
+
+            // Generate JWT
+            var token = _jwtTokenService.GenerateToken(user, roles);
+
+            // Return response
+            return new LoginResponseDto
+            {
+                Token = token,
+                Expiration = DateTime.UtcNow.AddMinutes(
+                    Convert.ToDouble(_configuration["Jwt:ExpiryInMinutes"]))
+            };
         }
 
         public async Task<(bool Success, IEnumerable<string> Errors)> RegisterAsync(RegisterDto dto)
@@ -40,5 +81,6 @@ namespace EmployeeManagement.Api.Services
 
             return (true, Enumerable.Empty<string>());
         }
+
     }
 }
