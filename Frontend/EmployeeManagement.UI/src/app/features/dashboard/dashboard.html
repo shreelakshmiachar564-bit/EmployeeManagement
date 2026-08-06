@@ -1,0 +1,29 @@
+<mat-toolbar>
+
+    <span class="app-title">
+        Employee Management System
+    </span>
+
+    <span class="toolbar-spacer"></span>
+
+    <button mat-button (click)="logout()">
+
+        <mat-icon>logout</mat-icon>
+
+        Logout
+
+    </button>
+
+</mat-toolbar>
+
+
+<div class="dashboard-container">
+
+    <div class="dashboard-heading">
+        <h1>Dashboard</h1>
+        <p>Manage your employees</p>
+    </div>
+
+    <app-employee-list></app-employee-list>
+
+</div>

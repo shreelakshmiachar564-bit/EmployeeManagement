@@ -3,32 +3,53 @@
     <h1>{{ title }}</h1>
 
     <p class="subtitle">Please login to continue</p>
-    <mat-form-field appearance="outline">
+    <form [formGroup]="loginForm">
+        <mat-form-field appearance="outline">
 
-        <mat-label>Email</mat-label>
+            <mat-label>Email</mat-label>
 
-        <input
-            matInput
-            type="email"
-            placeholder="Enter your email">
+            <input matInput type="email" placeholder="Enter your email" formControlName="email">
+            @if (email?.touched && email?.hasError('required')) {
+            <mat-error>
+                Email is required.
+            </mat-error>
 
-    </mat-form-field>
+            }
+            @if (email?.touched && email?.hasError('email')) {
+            <mat-error>
+                Please enter a valid email address.
+            </mat-error>
 
-    <mat-form-field appearance="outline">
+            }
+        </mat-form-field>
 
-        <mat-label>Password</mat-label>
 
-        <input
-            matInput
-            type="password"
-            placeholder="Enter your password">
+        <mat-form-field appearance="outline">
 
-    </mat-form-field>
-    <button
-        mat-raised-button
-        color="primary">
+            <mat-label>Password</mat-label>
 
-        Login
+            <input matInput type="password" placeholder="Enter your password" formControlName="password">
+            @if (password?.touched && password?.hasError('required')) {
 
-    </button>
+            <mat-error>
+                Password is required.
+            </mat-error>
+
+            }
+
+            @if (password?.touched && password?.hasError('minlength')) {
+
+            <mat-error>
+                Password must be at least 6 characters.
+            </mat-error>
+
+            }
+        </mat-form-field>
+
+        <button mat-raised-button color="primary" (click)="login()" [disabled]="loginForm.invalid">
+            Login
+
+        </button>
+    </form>
+
 </mat-card>

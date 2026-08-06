@@ -36,14 +36,14 @@ public class EmployeeService : IEmployeeService
         // Convert Entity to Response DTO
         return _mapper.Map<EmployeeResponseDto>(employee);
     }
-    public async Task<EmployeeResponseDto?> GetByIdAsync(int id)
+    public async Task<Employee?> GetByIdAsync(int id)
     {
         var employee = await _employeeRepository.GetByIdAsync(id);
 
         if (employee == null)
             return null;
 
-        return _mapper.Map<EmployeeResponseDto>(employee);
+        return employee;
     }
     public async Task<EmployeeResponseDto?> UpdateAsync(int id, UpdateEmployeeDto dto)
     {

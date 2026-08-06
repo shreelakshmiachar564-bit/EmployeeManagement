@@ -36,7 +36,9 @@ public static class ServiceCollectionExtensions
 
         services.AddScoped<IEmployeeRepository, EmployeeRepository>();
 
+        //services
         services.AddScoped<IEmployeeService, EmployeeService>();
+        services.AddScoped<IDepartmentService, DepartmentService>();
 
         services.AddAutoMapper(typeof(EmployeeProfile));
         services.AddScoped<IAuthService, AuthService>();

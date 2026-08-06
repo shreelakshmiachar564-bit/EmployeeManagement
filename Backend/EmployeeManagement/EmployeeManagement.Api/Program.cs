@@ -4,6 +4,18 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowAngular",
+        policy =>
+        {
+            policy
+                .WithOrigins("http://localhost:4200")
+                .AllowAnyHeader()
+                .AllowAnyMethod();
+        });
+});
+
 builder.Services.AddApplicationServices(builder.Configuration);
 
 builder.Services.AddOpenApi();
@@ -20,7 +32,7 @@ if (app.Environment.IsDevelopment())
 app.UseGlobalExceptionMiddleware();
 
 app.UseHttpsRedirection();
-
+app.UseCors("AllowAngular");
 app.UseAuthentication();
 
 app.UseAuthorization();

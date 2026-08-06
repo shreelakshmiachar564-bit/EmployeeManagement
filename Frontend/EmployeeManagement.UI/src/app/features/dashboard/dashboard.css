@@ -1,0 +1,26 @@
+.app-title {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.toolbar-spacer {
+    flex: 1 1 auto;
+}
+
+.dashboard-container {
+    padding: 32px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.dashboard-heading {
+    margin-bottom: 24px;
+}
+
+.dashboard-heading h1 {
+    margin-bottom: 4px;
+}
+
+.dashboard-heading p {
+    margin-top: 0;
+}
